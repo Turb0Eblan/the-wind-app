@@ -1,0 +1,4 @@
+# Part 1 - Blade design, Q12.2: Case study lambda_R = 7
+# b) Use a = 0.2 instead of a = 1/3; compare c(r_d), CP, CM and CT.
+# Write your comment below. Lines starting with # are not shown in the app.
+

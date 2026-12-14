@@ -11,12 +11,12 @@ from .widgets import make_table, set_columns, Plot, conv, inline_edit, legend, R
 class Page:
     def __init__(self, parent, app):
         self.app = app
-        self.frame = ttk.Frame(parent, padding=6)
+        self.frame = ttk.Frame(parent, padding=(24, 14, 24, 10))
         bar = ttk.Frame(self.frame)
         bar.pack(fill="x")
-        ttk.Label(bar, text="Airfoil data NACA 0018", font=("Helvetica", 14, "bold")).pack(side="left")
+        ttk.Label(bar, text="Airfoil data NACA 0018", style="H1.TLabel").pack(side="left")
         ttk.Label(bar, text="  double-click a cell to edit; the column marked * is the Reynolds number used",
-                  foreground=GREY).pack(side="left")
+                  style="Muted.TLabel").pack(side="left")
         ttk.Button(bar, text="Reset tables to course files", command=self.reset).pack(side="right")
         ttk.Button(bar, text="Import .txt...", command=self.import_file).pack(side="right", padx=4)
         self.re_var = tk.StringVar()
@@ -45,7 +45,7 @@ class Page:
         rb.pack(fill="x", pady=4)
         ttk.Button(rb, text="Add row (angle)", command=self.add_row).pack(side="left")
         ttk.Button(rb, text="Delete row", command=self.del_row).pack(side="left", padx=4)
-        self.src = ttk.Label(rb, text="", foreground=GREY)
+        self.src = ttk.Label(rb, text="", style="Muted.TLabel")
         self.src.pack(side="left", padx=10)
         legend(left, *app.parts["part1"].LEGEND).pack(anchor="w")
         right = ttk.Frame(pw)

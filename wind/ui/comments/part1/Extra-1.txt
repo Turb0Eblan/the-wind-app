@@ -1,0 +1,4 @@
+# Part 1 - Blade design, Extra.1: Power curve of a V90-size rotor
+# Power curve with the designed rotor (not asked in the task).
+# Write your comment below. Lines starting with # are not shown in the app.
+

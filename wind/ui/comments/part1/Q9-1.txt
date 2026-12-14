@@ -1,0 +1,4 @@
+# Part 1 - Blade design, Q9.1: Fast turbine: lambda_R of the V90
+# Same method for the turbine of Fig. 1, with the chord measured at mid span (r_d about 0.5).
+# Write your comment below. Lines starting with # are not shown in the app.
+

@@ -1,0 +1,4 @@
+# Part 2 - Annual energy yield, Q14.1: Drag of the three rotors
+# Calculate F_x(v1) for rotor-2 and plot F_x of the 3 rotors on the same graph.
+# Write your comment below. Lines starting with # are not shown in the app.
+

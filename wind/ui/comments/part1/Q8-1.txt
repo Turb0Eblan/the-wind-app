@@ -1,0 +1,4 @@
+# Part 1 - Blade design, Q8.1: Slow turbine: small lambda_R
+# Comment on the chord for small lambda_R values: why is it not realistic?
+# Write your comment below. Lines starting with # are not shown in the app.
+

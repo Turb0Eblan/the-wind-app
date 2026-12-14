@@ -1,0 +1,4 @@
+# Part 1 - Blade design, Q7.1: Chord distribution c(r_d)
+# Plot c(r_d) for lambda_R = 1 to 10 with an orthonormal view, so that it looks like a real blade.
+# Write your comment below. Lines starting with # are not shown in the app.
+

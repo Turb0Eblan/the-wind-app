@@ -1,0 +1,4 @@
+# Part 1 - Blade design, Q10.1: Blade surface S_B/S_D
+# Percentage of the rotor disk occupied by the blades (projection of the blades on the rotor plane).
+# Write your comment below. Lines starting with # are not shown in the app.
+

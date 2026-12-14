@@ -1,0 +1,4 @@
+# Part 2 - Annual energy yield, Q7.2: E, E_adim, LF and P_n against v_n
+# E_adim = E/E_max and LF(v_n), on the same figure for each site.
+# Write your comment below. Lines starting with # are not shown in the app.
+

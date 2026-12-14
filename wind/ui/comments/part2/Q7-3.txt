@@ -1,0 +1,4 @@
+# Part 2 - Annual energy yield, Q7.3: E, E_adim, LF and P_n against v_n
+# P_n(v_n) in MW.
+# Write your comment below. Lines starting with # are not shown in the app.
+

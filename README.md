@@ -8,7 +8,32 @@
   - rotor drag F_x computed with the iterated Betz CT;
   - S-shape power curve (rotor-2).
 
-The part is chosen in the selector at the top left. Each part has its own inputs, tables, charts, report and a Formulas page that lists every formula used, with its meaning and source. The inputs of both parts are kept between sessions.
+The part is chosen in the selector at the top left.
+
+## Report page
+- **Top bar:** the Question button, the Subquestion button, and Go. Go recalculates with the current inputs and reads the comments again.
+- **Left section (30 %):**
+  - Inputs: every input of the subquestion with its value. The coloured symbols match the chart.
+  - Equations: the raw equations, typeset.
+  - Results.
+  - Comments: read from `wind/ui/comments/<part>/Q<question>-<subquestion>.txt`, for example `part1/Q1-1.txt`. Lines starting with `#` are not shown. The "Open comment file" button opens the file.
+- **Dynamic relationship chart (top right):**
+  - Inputs are squares, each with its own colour.
+  - Equations are rectangles; every input appears in the colour of its square.
+  - Results are black circles.
+  - Dashed arrows show which input feeds which equation and which result feeds the next equation. They move, and can be stopped with the "Moving arrows" box.
+  - Hovering a shape shows its description.
+- **Plots and graphs (bottom right):**
+  - The preset charts of the subquestion, or "Custom X / Y": any result or input table, with any two numeric columns.
+  - "Export PNG" saves the image. "Export CSV" saves the plotted data as axes, series, x, y.
+- **Changing the questions:** they are declared in `wind/partN/questions.py` with I (input), E (equation), R (result), and the chart and table names (see `wind/core/qspec.py`).
+
+## Look
+- Light ground, inset cards, pill buttons; colour is kept for status and for the variables of the chart.
+- Fonts: Host Grotesk for display, Instrument Sans for body (SIL Open Font License).
+  - The font files are in `wind/ui/assets/fonts` and are registered for the app process only; nothing is installed.
+  - Without them the app falls back to Helvetica Neue / Segoe UI.
+- Styles are in `wind/ui/theme.py`. Each part has its own inputs, tables, charts, report and a Formulas page that lists every formula used, with its meaning and source. The inputs of both parts are kept between sessions.
 
 ## Part 2 in short
 - **II.1**: e = 0.5 rho v^3 N_h for each speed bin, and the cumulated energy.
@@ -62,16 +87,19 @@ By default the app recalculates after every change. The calculation takes about 
   - `engine.py`: the calculation;
   - `charts.py`: the charts;
   - `formulas.py`: every formula used, with meaning and source (Formulas page);
+  - `questions.py`: questions and subquestions for the Report page;
   - `__init__.py`: what the interface shows for this part.
 - `wind/ui/` - the interface, one file per page:
   - `app.py`: main window and part selector;
   - `page_inputs.py`, `page_airfoil.py` (Part 1 only), `page_tables.py`, `page_charts.py`, `page_report.py`, `page_formulas.py`;
+  - `relchart.py`: the relationship chart; `theme.py`: colours, fonts and buttons;
+  - `comments/`: one comment file per subquestion;
   - `widgets.py`: shared tables, plots and editing helpers;
   - `export.py`: export of CSV, PNG and the log.
 - `data/part1/` - NACA 0018 polars CL / CD; `data/part2/` - wind speed distributions (course files)
 
 To add a part:
-1. Create `wind/partN/` with the same five files.
+1. Create `wind/partN/` with the same six files.
 2. Add it to `PARTS` in `wind/ui/app.py`.
 
 ## Authors

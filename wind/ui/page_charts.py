@@ -8,18 +8,18 @@ from .widgets import Plot, RED, GREY
 class ChartsPage:
     def __init__(self, parent, app):
         self.app = app
-        self.frame = ttk.Frame(parent, padding=6)
+        self.frame = ttk.Frame(parent, padding=(24, 14, 24, 10))
         pw = ttk.PanedWindow(self.frame, orient="horizontal")
         pw.pack(fill="both", expand=True)
         left = ttk.Frame(pw)
         pw.add(left, weight=0)
-        ttk.Label(left, text="Charts", font=("Helvetica", 14, "bold")).pack(anchor="w")
+        ttk.Label(left, text="Charts", style="H1.TLabel").pack(anchor="w")
         self.lb = tk.Listbox(left, width=36, activestyle="none", exportselection=False, relief="flat")
         self.lb.pack(fill="both", expand=True, pady=4)
         self.part_key = None
         self.lb.bind("<<ListboxSelect>>", lambda e: self.refresh())
         ttk.Label(left, text="Toolbar under the chart: zoom, pan, save as PNG / PDF / SVG.",
-                  foreground=GREY, wraplength=250).pack(anchor="w")
+                  style="Muted.TLabel", wraplength=250).pack(anchor="w")
         self.pl = Plot(pw, 9, 6)
         pw.add(self.pl, weight=1)
 

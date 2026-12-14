@@ -1,0 +1,4 @@
+# Part 2 - Annual energy yield, Q8.1: Choice of v_n
+# Propose v_n for the 2 sites: highest E with a realistic load factor and P_n below the largest commercial turbine.
+# Write your comment below. Lines starting with # are not shown in the app.
+

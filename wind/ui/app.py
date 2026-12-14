@@ -11,6 +11,7 @@ import tkinter as tk
 from tkinter import ttk
 
 from .. import part1, part2
+from . import theme
 from .widgets import GREEN, RED, GREY
 from .page_inputs import InputsPage
 from .page_tables import TablesPage
@@ -38,36 +39,43 @@ class App:
         self._load_state()
         self.part = self.parts.get(self.settings.get("part"), PARTS[0])
 
-        style = ttk.Style()
-        style.configure("Treeview", rowheight=20)
-
-        top = ttk.Frame(root, padding=(6, 6, 6, 2))
+        # ---- brand row: name of the app, part selector
+        top = ttk.Frame(root, padding=(24, 16, 24, 4))
         top.pack(side="top", fill="x")
+        ttk.Label(top, text="Wind App", style="Brand.TLabel").pack(side="left")
+        ttk.Label(top, text="BE Wind Energy, Ense3", style="Muted.TLabel").pack(side="left", padx=(10, 22),
+                                                                               pady=(5, 0))
         self.part_var = tk.StringVar(value=self.part.TITLE)
-        pcb = ttk.Combobox(top, textvariable=self.part_var, values=[p.TITLE for p in PARTS], width=26,
-                           state="readonly")
-        pcb.pack(side="left", padx=(0, 10))
-        pcb.bind("<<ComboboxSelected>>", lambda e: self.switch_part())
-        self.btn_bar = ttk.Frame(top)
-        self.btn_bar.pack(side="left")
-        ttk.Separator(top, orient="vertical").pack(side="left", fill="y", padx=10)
-        self.summary = ttk.Label(top, text="", foreground=GREY)
-        self.summary.pack(side="left")
+        self.part_btn = ttk.Menubutton(top, text=self.part.TITLE + "   \u25be")
+        menu = tk.Menu(self.part_btn, tearoff=False)
+        for p in PARTS:
+            menu.add_radiobutton(label=p.TITLE, value=p.TITLE, variable=self.part_var,
+                                 command=self.switch_part)
+        self.part_btn["menu"] = menu
+        self.part_btn.pack(side="left")
+        self.summary = ttk.Label(top, text="", style="Muted.TLabel", wraplength=720, justify="right")
+        self.summary.pack(side="right")
 
-        bot = ttk.Frame(root, padding=(6, 2, 6, 6))
+        # ---- navigation row: one pill per page, the current page is filled
+        nav = ttk.Frame(root, padding=(20, 8, 24, 4))
+        nav.pack(side="top", fill="x")
+        self.btn_bar = ttk.Frame(nav)
+        self.btn_bar.pack(side="left")
+        self.nav_btns = {}
+
+        # ---- footer: options, status of the calculation, Calculate
+        bot = ttk.Frame(root, padding=(24, 6, 24, 14))
         bot.pack(side="bottom", fill="x")
         self.auto_var = tk.BooleanVar(value=self.settings["auto_calc"])
         ttk.Checkbutton(bot, text="Calculate after every change", variable=self.auto_var,
                         command=self._store_settings).pack(side="left")
         self.rem_var = tk.BooleanVar(value=self.settings["remember"])
         ttk.Checkbutton(bot, text="Keep inputs between sessions", variable=self.rem_var,
-                        command=self._store_settings).pack(side="left", padx=10)
-        ttk.Button(bot, text="Calculate", command=self.calculate).pack(side="right")
-        self.status = ttk.Label(bot, text="", foreground=GREY)
-        self.status.pack(side="right", padx=10)
+                        command=self._store_settings).pack(side="left", padx=16)
+        ttk.Button(bot, text="Calculate", style="Primary.TButton", command=self.calculate).pack(side="right")
+        self.status = ttk.Label(bot, text="", foreground=GREY, font=theme.F["small"])
+        self.status.pack(side="right", padx=14)
 
-        ttk.Separator(root).pack(side="top", fill="x")
-        ttk.Separator(root).pack(side="bottom", fill="x")
         self.body = ttk.Frame(root)
         self.body.pack(fill="both", expand=True)
         self.pages = {name: cls(self.body, self) for name, cls in COMMON_PAGES}
@@ -104,10 +112,14 @@ class App:
             if n not in self.pages:
                 m = importlib.import_module(f"{__package__}.{mod}")
                 self.pages[n] = m.Page(self.body, self)
+        self.part_btn.configure(text=part.TITLE + "   \u25be")
         for w in self.btn_bar.winfo_children():
             w.destroy()
+        self.nav_btns = {}
         for name in self.page_names():
-            ttk.Button(self.btn_bar, text=name, command=lambda n=name: self.show(n)).pack(side="left", padx=(0, 4))
+            b = ttk.Button(self.btn_bar, text=name, style="Nav.TButton", command=lambda n=name: self.show(n))
+            b.pack(side="left", padx=(0, 4))
+            self.nav_btns[name] = b
         self.update_status()
         self.show(self.page if self.page in self.page_names() else "Inputs")
 
@@ -116,6 +128,8 @@ class App:
             p.frame.pack_forget()
         self.pages[name].frame.pack(fill="both", expand=True)
         self.page = name
+        for n, b in self.nav_btns.items():
+            b.configure(style="NavOn.TButton" if n == name else "Nav.TButton")
         self.pages[name].refresh()
 
     # ------------------------------------------------------------ calculation
@@ -194,5 +208,6 @@ class App:
 
 def main():
     root = tk.Tk()
+    theme.apply(root)
     App(root)
     root.mainloop()

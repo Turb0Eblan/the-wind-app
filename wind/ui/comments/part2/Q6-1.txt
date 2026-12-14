@@ -1,0 +1,4 @@
+# Part 2 - Annual energy yield, Q6.1: Load factor
+# Explain the effect of an increase (or decrease) in v_n on E and on the load factor LF.
+# Write your comment below. Lines starting with # are not shown in the app.
+

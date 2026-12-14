@@ -1,0 +1,4 @@
+# Part 1 - Blade design, Q4.1: Summary table: stall and best L/D
+# Summarise CL, CD and CL/CD for the stall and the best lift-to-drag angles.
+# Write your comment below. Lines starting with # are not shown in the app.
+

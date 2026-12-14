@@ -1,0 +1,4 @@
+# Part 1 - Blade design, Q8.2: Slow turbine: small lambda_R
+# American wind turbine (Fig. 2): measure c at the blade tip and find the lambda_R giving the same chord.
+# Write your comment below. Lines starting with # are not shown in the app.
+

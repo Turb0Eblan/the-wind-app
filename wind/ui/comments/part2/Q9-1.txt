@@ -1,0 +1,4 @@
+# Part 2 - Annual energy yield, Q9.1: Rotor speed and summary table
+# Rotor speed at the nominal wind speed (rpm) and the summary table of both sites.
+# Write your comment below. Lines starting with # are not shown in the app.
+

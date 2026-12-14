@@ -1,0 +1,4 @@
+# Part 2 - Annual energy yield, Q3.2: Cumulated wind energy
+# Interest and drawback for a turbine installed in the North Sea.
+# Write your comment below. Lines starting with # are not shown in the app.
+

@@ -5,6 +5,7 @@ from .params import Params
 from .engine import run
 from .charts import CHARTS
 from .formulas import FORMULAS, SYMBOLS  # noqa: F401  (Formulas page)
+from .questions import QUESTIONS  # noqa: F401  (Report page)
 
 KEY = "part2"
 TITLE = "Part 2 - Annual energy yield"

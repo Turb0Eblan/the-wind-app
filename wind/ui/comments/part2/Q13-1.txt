@@ -1,0 +1,4 @@
+# Part 2 - Annual energy yield, Q13.1: S-shape power curve (rotor-2)
+# Calculate the rotor-2 power in [v_n' - 3, v_n' + 3] with Table 4.
+# Write your comment below. Lines starting with # are not shown in the app.
+

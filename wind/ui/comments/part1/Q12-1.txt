@@ -1,0 +1,4 @@
+# Part 1 - Blade design, Q12.1: Case study lambda_R = 7
+# a) Use alpha = alpha_stall instead of the best L/D angle; compare c(r_d), CP, CM and CT.
+# Write your comment below. Lines starting with # are not shown in the app.
+

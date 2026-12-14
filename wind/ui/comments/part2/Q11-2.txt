@@ -1,0 +1,4 @@
+# Part 2 - Annual energy yield, Q11.2: Rotor-1 at the same P_n
+# Plot the rotor-0 and rotor-1 power curves on the same graph.
+# Write your comment below. Lines starting with # are not shown in the app.
+

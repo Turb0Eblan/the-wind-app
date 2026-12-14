@@ -10,12 +10,12 @@ class InputsPage:
     def __init__(self, parent, app):
         self.app = app
         self.part_key = None
-        self.frame = ttk.Frame(parent, padding=6)
+        self.frame = ttk.Frame(parent, padding=(24, 14, 24, 10))
         bar = ttk.Frame(self.frame)
         bar.pack(fill="x")
-        ttk.Label(bar, text="Inputs", font=("Helvetica", 14, "bold")).pack(side="left")
+        ttk.Label(bar, text="Inputs", style="H1.TLabel").pack(side="left")
         ttk.Label(bar, text="  double-click a value to edit (Enter to confirm, Esc to cancel); changed values are blue",
-                  foreground=GREY).pack(side="left")
+                  style="Muted.TLabel").pack(side="left")
         ttk.Button(bar, text="Reset all to task values", command=self.reset).pack(side="right")
         ttk.Button(bar, text="Load...", command=self.load).pack(side="right", padx=4)
         ttk.Button(bar, text="Save...", command=self.save).pack(side="right")
@@ -29,7 +29,7 @@ class InputsPage:
         self.sec.bind("<<ListboxSelect>>", lambda e: self.show_sel())
         right = ttk.Frame(pw)
         pw.add(right, weight=1)
-        self.src = ttk.Label(right, text="", foreground=GREY)
+        self.src = ttk.Label(right, text="", style="Muted.TLabel")
         self.src.pack(anchor="w")
         tf, self.tv = make_table(right, height=24)
         tf.pack(fill="both", expand=True)
@@ -38,7 +38,7 @@ class InputsPage:
         rb.pack(fill="x", pady=4)
         self.add_btn = ttk.Button(rb, text="Add row", command=self.add_row)
         self.del_btn = ttk.Button(rb, text="Delete row", command=self.del_row)
-        self.hint = ttk.Label(rb, text="", foreground=GREY)
+        self.hint = ttk.Label(rb, text="", style="Muted.TLabel")
         self.hint.pack(side="right")
         self.items = []
         self.cur = None

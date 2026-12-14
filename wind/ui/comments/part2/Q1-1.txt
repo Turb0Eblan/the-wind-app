@@ -1,0 +1,4 @@
+# Part 2 - Annual energy yield, Q1.1: Wind speed distribution
+# Plot the wind speed distribution (h/year) against the wind speed for the two sites.
+# Write your comment below. Lines starting with # are not shown in the app.
+

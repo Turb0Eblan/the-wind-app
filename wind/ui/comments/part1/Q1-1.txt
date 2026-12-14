@@ -1,0 +1,4 @@
+# Part 1 - Blade design, Q1.1: Lift and drag of the NACA 0018 airfoil
+# Plot CL, CD and the lift-to-drag ratio CL/CD against alpha (Re = 2e6), for 0-180 deg and 0-25 deg.
+# Write your comment below. Lines starting with # are not shown in the app.
+

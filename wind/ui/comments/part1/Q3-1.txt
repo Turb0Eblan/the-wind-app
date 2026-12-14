@@ -1,0 +1,4 @@
+# Part 1 - Blade design, Q3.1: Best lift-to-drag angle
+# Determine the angle of best lift-to-drag ratio; it is kept for the rest of the design.
+# Write your comment below. Lines starting with # are not shown in the app.
+

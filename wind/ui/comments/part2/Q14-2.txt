@@ -1,0 +1,4 @@
+# Part 2 - Annual energy yield, Q14.2: Drag of the three rotors
+# Adapt the coefficients of Table 4 to lower F_x,max without losing too much power.
+# Write your comment below. Lines starting with # are not shown in the app.
+

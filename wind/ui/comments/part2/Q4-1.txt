@@ -1,0 +1,4 @@
+# Part 2 - Annual energy yield, Q4.1: Power coefficient CP(lambda_R)
+# Plot CP(lambda_R) of the D = 110 m variable speed rotor (Table 2).
+# Write your comment below. Lines starting with # are not shown in the app.
+

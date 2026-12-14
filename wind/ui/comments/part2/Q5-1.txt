@@ -1,0 +1,4 @@
+# Part 2 - Annual energy yield, Q5.1: Control below and above v_n
+# Explain how CP is kept at CP_max below v_n and how P is kept at P_n above v_n.
+# Write your comment below. Lines starting with # are not shown in the app.
+

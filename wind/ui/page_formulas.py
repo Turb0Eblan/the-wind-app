@@ -20,10 +20,10 @@ class FormulasPage:
     def __init__(self, parent, app):
         self.app = app
         self.part_key = None
-        self.frame = ttk.Frame(parent, padding=6)
+        self.frame = ttk.Frame(parent, padding=(24, 14, 24, 10))
         bar = ttk.Frame(self.frame)
         bar.pack(fill="x")
-        ttk.Label(bar, text="Formulas", font=("Helvetica", 14, "bold")).pack(side="left")
+        ttk.Label(bar, text="Formulas", style="H1.TLabel").pack(side="left")
         ttk.Label(bar, text="   section:").pack(side="left")
         self.sec_var = tk.StringVar()
         self.sc = ttk.Combobox(bar, textvariable=self.sec_var, width=40, state="readonly")

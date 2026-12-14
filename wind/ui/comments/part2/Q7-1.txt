@@ -1,0 +1,4 @@
+# Part 2 - Annual energy yield, Q7.1: E, E_adim, LF and P_n against v_n
+# Energy production E(v_n) in GWh/year, using the hours at nominal power h_Pn.
+# Write your comment below. Lines starting with # are not shown in the app.
+

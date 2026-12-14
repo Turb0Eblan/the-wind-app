@@ -1,0 +1,4 @@
+# Part 2 - Annual energy yield, Q12.1: Rotor drag F_x
+# CP_rotor from the electrical CP and CT by iteration (Table 3), for each v1.
+# Write your comment below. Lines starting with # are not shown in the app.
+

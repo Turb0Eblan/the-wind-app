@@ -9,10 +9,10 @@ from .export import export_everything
 class TablesPage:
     def __init__(self, parent, app):
         self.app = app
-        self.frame = ttk.Frame(parent, padding=6)
+        self.frame = ttk.Frame(parent, padding=(24, 14, 24, 10))
         bar = ttk.Frame(self.frame)
         bar.pack(fill="x")
-        ttk.Label(bar, text="Result tables", font=("Helvetica", 14, "bold")).pack(side="left", padx=(0, 10))
+        ttk.Label(bar, text="Result tables", style="H1.TLabel").pack(side="left", padx=(0, 10))
         self.var = tk.StringVar()
         self.cb = ttk.Combobox(bar, textvariable=self.var, width=48, state="readonly")
         self.cb.pack(side="left")
@@ -23,7 +23,7 @@ class TablesPage:
         ttk.Button(bar, text="Export CSV", command=self.export_one).pack(side="right", padx=4)
         tf, self.tv = make_table(self.frame, height=24)
         tf.pack(fill="both", expand=True, pady=4)
-        self.note = ttk.Label(self.frame, text="", foreground=GREY)
+        self.note = ttk.Label(self.frame, text="", style="Muted.TLabel")
         self.note.pack(anchor="w")
         self.legend_box = ttk.Frame(self.frame)
         self.legend_box.pack(anchor="w", pady=(2, 0))

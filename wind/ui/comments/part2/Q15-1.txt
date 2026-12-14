@@ -1,0 +1,4 @@
+# Part 2 - Annual energy yield, Q15.1: Rotor-1 / rotor-2 comparison
+# Calculate E, LF and F_x,max of rotor-2, fill Table 5 and comment on the S-shape power curve.
+# Write your comment below. Lines starting with # are not shown in the app.
+

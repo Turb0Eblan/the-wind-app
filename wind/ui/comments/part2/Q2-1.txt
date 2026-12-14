@@ -1,0 +1,4 @@
+# Part 2 - Annual energy yield, Q2.1: Wind energy per unit area
+# Plot the wind energy per unit area and per year (kWh/m2/year) against the wind speed.
+# Write your comment below. Lines starting with # are not shown in the app.
+

@@ -9,12 +9,13 @@ from matplotlib.figure import Figure  # noqa: E402
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg, NavigationToolbar2Tk  # noqa: E402
 
 from ..core.calc import fmt  # noqa: E402
+from . import theme  # noqa: E402
 
-GREEN = "#2e7d32"
-RED = "#c62828"
-GREY = "#666666"
-BLUE = "#1f4e79"
-MONO = ("Menlo", 11)
+GREEN = theme.OK
+RED = theme.ERROR
+GREY = theme.MUTED
+BLUE = "#1f3864"
+MONO = (theme.MONO, 12)
 
 matplotlib.rcParams.update({
     "font.size": 9, "axes.grid": True, "grid.color": "#dddddd", "grid.linewidth": 0.6,
@@ -25,33 +26,34 @@ matplotlib.rcParams.update({
 })
 
 
-def make_text(parent):
-    frame = ttk.Frame(parent)
-    t = tk.Text(frame, wrap="word", font=MONO, relief="flat", padx=8, pady=6,
-                background="white", foreground="#222222")
+def make_text(parent, bg="#ffffff", style="TFrame"):
+    frame = ttk.Frame(parent, style=style)
+    t = tk.Text(frame, wrap="word", font=MONO, relief="flat", padx=10, pady=8, borderwidth=0,
+                background=bg, foreground=theme.TEXT, highlightthickness=0, insertbackground=theme.TEXT,
+                selectbackground=theme.SELECT, selectforeground=theme.TEXT)
     sb = ttk.Scrollbar(frame, command=t.yview)
     t.configure(yscrollcommand=sb.set)
     sb.pack(side="right", fill="y")
     t.pack(side="left", fill="both", expand=True)
-    t.tag_configure("h", font=("Menlo", 12, "bold"), spacing1=10, spacing3=4)
-    t.tag_configure("title", foreground="#111111")
+    t.tag_configure("h", font=theme.F.get("h3", (theme.MONO, 12, "bold")), spacing1=12, spacing3=4)
+    t.tag_configure("title", foreground=theme.TEXT, font=theme.F.get("body", MONO))
     t.tag_configure("f", foreground=BLUE)
     t.tag_configure("v", font=("Menlo", 11, "bold"))
     t.tag_configure("ok", foreground=GREEN)
     t.tag_configure("fail", foreground=RED)
     t.tag_configure("note", foreground=GREY)
-    t.tag_configure("plain", foreground="#222222", lmargin1=16, lmargin2=16, spacing1=2, spacing3=2)
+    t.tag_configure("plain", foreground=theme.TEXT_2, lmargin1=16, lmargin2=16, spacing1=2, spacing3=2)
     return frame, t
 
 
-def _formula(t, formula):
+def _formula(t, formula, size=13):
     """Typeset formula (images) with plain-text fallback."""
     from ..core import mathfmt
     imgs = t.__dict__.setdefault("_imgs", [])
     for kind, txt in mathfmt.pieces(formula):
         if kind == "tex":
             try:
-                img = tk.PhotoImage(data=mathfmt.png_b64(txt))
+                img = tk.PhotoImage(data=mathfmt.png_b64(txt, size=size))
                 imgs.append(img)
                 t.image_create("end", image=img, align="center", padx=2, pady=3)
                 continue
@@ -112,14 +114,14 @@ def make_table(parent, height=10):
     tv.tag_configure("chosen", background="#cfe8c6", foreground="#12320f")
     tv.tag_configure("best", background="#cfe8c6", foreground="#12320f")
     tv.tag_configure("stall", background="#fbe7b5", foreground="#4a3500")
-    tv.tag_configure("changed", foreground=BLUE, font=("Helvetica", 12, "bold"))
+    tv.tag_configure("changed", foreground=theme.INFO, font=theme.F.get("body_b"))
     return frame, tv
 
 
 def set_columns(tv, columns, widths=None, anchor_first="w"):
     tv["columns"] = [str(c) for c in columns]
     for j, c in enumerate(columns):
-        w = (widths[j] if widths and j < len(widths) else None) or max(70, min(320, 8 * len(str(c)) + 20))
+        w = (widths[j] if widths and j < len(widths) else None) or max(70, min(340, 9 * len(str(c)) + 22))
         tv.heading(str(c), text=str(c))
         tv.column(str(c), width=w, anchor=anchor_first if j == 0 else "e", stretch=False)
 
@@ -131,9 +133,9 @@ def fill_table(tv, columns, rows, widths=None, tags=None, marks=None):
         star_cols = {j for _i, j in (marks or {}).get("cells", set())}
         widths = []
         for j, c in enumerate(columns):
-            w = max(70, 8 * len(str(c)) + 20)
+            w = max(70, 9 * len(str(c)) + 22)
             if rows:
-                w = max(w, min(360, 7 * max(len(fmt(r[j])) for r in rows if j < len(r)) + 16
+                w = max(w, min(380, 9 * max(len(fmt(r[j])) for r in rows if j < len(r)) + 20
                                + (22 if j in star_cols else 0)))
             widths.append(w)
     set_columns(tv, columns, widths)
@@ -163,14 +165,15 @@ def export_csv(columns, rows, parent=None, name="table"):
 
 
 class Plot(ttk.Frame):
-    def __init__(self, parent, w=7, h=4.5, toolbar=True):
-        super().__init__(parent)
+    def __init__(self, parent, w=7, h=4.5, toolbar=True, style="TFrame"):
+        super().__init__(parent, style=style)
         self.fig = Figure(figsize=(w, h))
         self.canvas = FigureCanvasTkAgg(self.fig, master=self)
         if toolbar:
             tb = NavigationToolbar2Tk(self.canvas, self, pack_toolbar=False)
             tb.update()
             tb.pack(side="bottom", fill="x")
+        self.canvas.get_tk_widget().configure(highlightthickness=0, background=theme.GROUND)
         self.canvas.get_tk_widget().pack(fill="both", expand=True)
 
     def draw(self):
@@ -243,7 +246,8 @@ def legend(parent, items, star_text):
     f = ttk.Frame(parent)
     for txt, tag in items:
         bg, fg = colours[tag]
-        tk.Label(f, text=f"  {txt}  ", background=bg, foreground=fg).pack(side="left", padx=(0, 6))
+        tk.Label(f, text=f"  {txt}  ", background=bg, foreground=fg, font=theme.F.get("small"),
+                 padx=4, pady=2).pack(side="left", padx=(0, 6))
     if star_text:
-        ttk.Label(f, text="★ " + star_text, foreground=GREY).pack(side="left")
+        ttk.Label(f, text="★ " + star_text, style="Muted.TLabel").pack(side="left")
     return f

@@ -1,0 +1,4 @@
+# Part 1 - Blade design, Q6.1: Blade tables for lambda_R = 1 to 10
+# Blade table for lambda_R = 1: r_d, lambda, beta, alpha, beta_t, CL, CD and c/R for the 17 elements.
+# Write your comment below. Lines starting with # are not shown in the app.
+

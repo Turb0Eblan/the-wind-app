@@ -254,6 +254,8 @@ def png_b64(tex, size=13, color="#1f3864", dpi=110):
     key = (tex, size, color, dpi)
     if key not in _cache:
         buf = io.BytesIO()
-        mathtext.math_to_image(tex, buf, prop=FontProperties(size=size), dpi=dpi, format="png", color=color)
+        import matplotlib
+        with matplotlib.rc_context({"savefig.transparent": True}):      # sits on any background
+            mathtext.math_to_image(tex, buf, prop=FontProperties(size=size), dpi=dpi, format="png", color=color)
         _cache[key] = base64.b64encode(buf.getvalue())
     return _cache[key]

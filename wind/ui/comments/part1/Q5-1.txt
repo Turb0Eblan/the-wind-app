@@ -1,0 +1,4 @@
+# Part 1 - Blade design, Q5.1: Blade elements
+# Divide the span from r = 0.15 R to R into 17 elements of 0.05 R and give r_d,i = r_i/R at their centres.
+# Write your comment below. Lines starting with # are not shown in the app.
+

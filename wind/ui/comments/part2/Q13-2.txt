@@ -1,0 +1,4 @@
+# Part 2 - Annual energy yield, Q13.2: S-shape power curve (rotor-2)
+# Plot the rotor-1 and rotor-2 power curves.
+# Write your comment below. Lines starting with # are not shown in the app.
+

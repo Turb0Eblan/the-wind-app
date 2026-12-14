@@ -1,0 +1,4 @@
+# Part 2 - Annual energy yield, Q10.1: Rotor-1: qualitative effect
+# Without calculation: effect of going from rotor-0 (v_n) to rotor-1 (v_n' < v_n, same P_n) on E and LF.
+# Write your comment below. Lines starting with # are not shown in the app.
+

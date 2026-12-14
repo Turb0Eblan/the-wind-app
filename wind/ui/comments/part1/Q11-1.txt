@@ -1,0 +1,4 @@
+# Part 1 - Blade design, Q11.1: CT, CM and CP against lambda_R
+# Calculate CT, CM and CP as a function of the design parameter lambda_R.
+# Write your comment below. Lines starting with # are not shown in the app.
+

@@ -1,0 +1,4 @@
+# Part 2 - Annual energy yield, Q12.2: Rotor drag F_x
+# Plot F_x(v1) in N for rotor-0 and rotor-1 and comment.
+# Write your comment below. Lines starting with # are not shown in the app.
+

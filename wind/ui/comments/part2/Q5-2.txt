@@ -1,0 +1,4 @@
+# Part 2 - Annual energy yield, Q5.2: Control below and above v_n
+# Velocity triangle at a blade section from a low to a higher wind speed, in both parts of the curve.
+# Write your comment below. Lines starting with # are not shown in the app.
+
