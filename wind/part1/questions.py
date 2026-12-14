@@ -54,9 +54,16 @@ def _q12(case, text, extra_input, chart, table):
     def comp(k, what, unit=""):
         return R(f"{what}: design / {case}", lambda P, r: f"{r['q12']['base'][k] * (100 if k == 'SB' else 1):.4f}"
                  f"  /  {r['q12'][case][k] * (100 if k == 'SB' else 1):.4f}", unit, sym=what)
+    if case == "alpha":         # the second angle changes CL and CD; a stays 1/3
+        inputs = [I("lambda_R", src="case.lam"), extra_input, I_A, I_N, I_RD, I_DR,
+                  I("polar", "CL and CD tables of the course files", lambda P, r: r["airfoil"]["alpha"], "deg")]
+        first = [E("CL, CD = polar(alpha_b)", "CL")]
+    else:                       # the second induction factor; CL and CD stay at the design angle
+        inputs = [I("lambda_R", src="case.lam"), extra_input, I_N, I_RD, I_DR, I_CL, I_CD]
+        first = []
     return Sub(text,
-               inputs=[I("lambda_R", src="case.lam"), extra_input, I_N, I_RD, I_DR],
-               eqs=[EQ_LAM, EQ_BETA, EQ_C, EQ_W2, EQ_CM, EQ_CT, EQ_CP],
+               inputs=inputs,
+               eqs=first + [EQ_LAM, EQ_BETA, EQ_C, EQ_W2, EQ_CM, EQ_CT, EQ_CP],
                results=[R("case", lambda P, r: r["q12"][case]["label"]),
                         comp("CP", "CP"), comp("CM", "CM"), comp("CT", "CT"), comp("SB", "S_B/S_D", "%"),
                         R("CP change", lambda P, r: (r["q12"][case]["CP"] / r["q12"]["base"]["CP"] - 1) * 100, "%")],
