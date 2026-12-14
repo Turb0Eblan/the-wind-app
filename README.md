@@ -8,7 +8,7 @@
   - rotor drag F_x computed with the iterated Betz CT;
   - S-shape power curve (rotor-2).
 
-The part is chosen in the selector at the top left. Each part has its own inputs, tables, charts and report. The inputs of both parts are kept between sessions.
+The part is chosen in the selector at the top left. Each part has its own inputs, tables, charts, report and a Formulas page that lists every formula used, with its meaning and source. The inputs of both parts are kept between sessions.
 
 ## Part 2 in short
 - **II.1**: e = 0.5 rho v^3 N_h for each speed bin, and the cumulated energy.
@@ -61,16 +61,17 @@ By default the app recalculates after every change. The calculation takes about 
   - `params.py`: the inputs with their sources;
   - `engine.py`: the calculation;
   - `charts.py`: the charts;
+  - `formulas.py`: every formula used, with meaning and source (Formulas page);
   - `__init__.py`: what the interface shows for this part.
 - `wind/ui/` - the interface, one file per page:
   - `app.py`: main window and part selector;
-  - `page_inputs.py`, `page_airfoil.py` (Part 1 only), `page_tables.py`, `page_charts.py`, `page_report.py`;
+  - `page_inputs.py`, `page_airfoil.py` (Part 1 only), `page_tables.py`, `page_charts.py`, `page_report.py`, `page_formulas.py`;
   - `widgets.py`: shared tables, plots and editing helpers;
   - `export.py`: export of CSV, PNG and the log.
 - `data/part1/` - NACA 0018 polars CL / CD; `data/part2/` - wind speed distributions (course files)
 
 To add a part:
-1. Create `wind/partN/` with the same four files.
+1. Create `wind/partN/` with the same five files.
 2. Add it to `PARTS` in `wind/ui/app.py`.
 
 ## Authors
