@@ -8,7 +8,7 @@ matplotlib.use("TkAgg")
 from matplotlib.figure import Figure  # noqa: E402
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg, NavigationToolbar2Tk  # noqa: E402
 
-from .calc import fmt  # noqa: E402
+from ..core.calc import fmt  # noqa: E402
 
 GREEN = "#2e7d32"
 RED = "#c62828"
@@ -46,7 +46,7 @@ def make_text(parent):
 
 def _formula(t, formula):
     """Typeset formula (images) with plain-text fallback."""
-    from . import mathfmt
+    from ..core import mathfmt
     imgs = t.__dict__.setdefault("_imgs", [])
     for kind, txt in mathfmt.pieces(formula):
         if kind == "tex":
@@ -110,6 +110,8 @@ def make_table(parent, height=10):
     frame.rowconfigure(0, weight=1)
     frame.columnconfigure(0, weight=1)
     tv.tag_configure("chosen", background="#cfe8c6", foreground="#12320f")
+    tv.tag_configure("best", background="#cfe8c6", foreground="#12320f")
+    tv.tag_configure("stall", background="#fbe7b5", foreground="#4a3500")
     tv.tag_configure("changed", foreground=BLUE, font=("Helvetica", 12, "bold"))
     return frame, tv
 
@@ -122,18 +124,26 @@ def set_columns(tv, columns, widths=None, anchor_first="w"):
         tv.column(str(c), width=w, anchor=anchor_first if j == 0 else "e", stretch=False)
 
 
-def fill_table(tv, columns, rows, widths=None, tags=None):
+def fill_table(tv, columns, rows, widths=None, tags=None, marks=None):
+    """marks: {"rows": {i: "best" | "stall"}, "cells": {(i, j)}} -> coloured rows and a star on best cells."""
     tv.delete(*tv.get_children())
     if not widths:
+        star_cols = {j for _i, j in (marks or {}).get("cells", set())}
         widths = []
         for j, c in enumerate(columns):
             w = max(70, 8 * len(str(c)) + 20)
             if rows:
-                w = max(w, min(360, 7 * max(len(fmt(r[j])) for r in rows if j < len(r)) + 16))
+                w = max(w, min(360, 7 * max(len(fmt(r[j])) for r in rows if j < len(r)) + 16
+                               + (22 if j in star_cols else 0)))
             widths.append(w)
     set_columns(tv, columns, widths)
+    marks = marks or {}
+    cells = marks.get("cells", set())
+    rtags = marks.get("rows", {})
     for i, r in enumerate(rows):
-        tv.insert("", "end", iid=str(i), values=[fmt(v) for v in r], tags=(tags[i],) if tags and tags[i] else ())
+        vals = [("\u2605 " if (i, j) in cells else "") + fmt(v) for j, v in enumerate(r)]
+        tag = rtags.get(i) or (tags[i] if tags and tags[i] else "")
+        tv.insert("", "end", iid=str(i), values=vals, tags=(tag,) if tag else ())
 
 
 def write_csv(path, columns, rows):
@@ -169,3 +179,71 @@ class Plot(ttk.Frame):
         except Exception:
             pass
         self.canvas.draw_idle()
+
+
+# ------------------------------------------------------------ editing helpers
+def conv(s, ref):
+    """Text typed by the user -> value of the same type as ref (1/3 accepted)."""
+    s = s.strip()
+    if isinstance(ref, bool):
+        return s.lower() in ("1", "true", "yes")
+    if isinstance(ref, (int, float)):
+        try:
+            v = float(s.replace(",", "."))
+        except ValueError:
+            if "/" in s:
+                try:
+                    n, d = s.split("/")
+                    v = float(n) / float(d)
+                except (ValueError, ZeroDivisionError):
+                    return ref
+            else:
+                return ref
+        return int(v) if isinstance(ref, int) and v == int(v) else v
+    if isinstance(ref, str):
+        return s
+    return s
+
+
+def inline_edit(tv, row, col_index, on_done):
+    """Entry placed over a Treeview cell; Enter or leaving the cell confirms, Esc cancels."""
+    bbox = tv.bbox(row, f"#{col_index + 1}")
+    if not bbox:
+        return
+    x, y, w, h = bbox
+    old = tv.item(row, "values")[col_index]
+    e = ttk.Entry(tv)
+    e.insert(0, old)
+    e.select_range(0, "end")
+    e.place(x=x, y=y, width=max(w, 90), height=h)
+    e.focus_set()
+    state = {"done": False}
+
+    def done(_e=None):
+        if state["done"]:
+            return
+        state["done"] = True
+        val = e.get()
+        e.destroy()
+        if val != old:
+            on_done(val)
+
+    def cancel(_e=None):
+        state["done"] = True
+        e.destroy()
+    e.bind("<Return>", done)
+    e.bind("<KP_Enter>", done)
+    e.bind("<FocusOut>", done)
+    e.bind("<Escape>", cancel)
+
+
+def legend(parent, items, star_text):
+    """Colour legend: items = [(text, tag)] with tag 'best' or 'stall'."""
+    colours = {"best": ("#cfe8c6", "#12320f"), "stall": ("#fbe7b5", "#4a3500")}
+    f = ttk.Frame(parent)
+    for txt, tag in items:
+        bg, fg = colours[tag]
+        tk.Label(f, text=f"  {txt}  ", background=bg, foreground=fg).pack(side="left", padx=(0, 6))
+    if star_text:
+        ttk.Label(f, text="★ " + star_text, foreground=GREY).pack(side="left")
+    return f

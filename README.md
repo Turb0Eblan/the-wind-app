@@ -1,4 +1,24 @@
-# Wind App: blade design and TSR effect on CP (BE Wind Energy, part 1)
+# Wind App: BE Wind Energy, parts 1 and 2
+
+- **Part 1 - Blade design**: NACA 0018 blade, chord and twist, CT/CM/CP against the tip speed ratio (BE1_Rotor_Design.pdf).
+- **Part 2 - Annual energy yield**: North Sea and Dakhla sites (BE2_Energy_Yield_SGB.pdf). It covers:
+  - wind potential;
+  - choice of the rated speed v_n (E, E_adim, LF, P_n);
+  - larger rotor at the same P_n (rotor-1);
+  - rotor drag F_x computed with the iterated Betz CT;
+  - S-shape power curve (rotor-2).
+
+The part is chosen in the selector at the top left. Each part has its own inputs, tables, charts and report. The inputs of both parts are kept between sessions.
+
+## Part 2 in short
+- **II.1**: e = 0.5 rho v^3 N_h for each speed bin, and the cumulated energy.
+- **II.2**: P_n = 0.5 rho S v_n^3 CP_max, E = sum(P N_h), E_adim = E / E(v_cut-out) and LF = E / (P_n 8760), for v_n from 4 to 25 m/s.
+- **Q8**: with v_n set to "auto", the app takes the highest E that still has LF >= the target and P_n <= the largest commercial turbine.
+  The targets and the limits come from your own internet search: enter them in Inputs. A number can be entered instead of "auto".
+- **Q11**: D' = sqrt(8 P_n / (rho pi CP_max v_n'^3)). With "auto", v_n' is the smallest integer that gives D' <= D' max.
+- **Q12**: CP_rotor = CP_elec / 0.9, then CT_i = 2 CP / (1 + sqrt(1 - CT_(i-1))) for 10 iterations, and F_x = CT 0.5 rho S v^2.
+- **Q13-Q15**: P = P_rotor-1 - k coef (P_n - P_min) on [v_n' - 3, v_n' + 3].
+  The coefficients (Table 4) can be edited. The table "S-curve sensitivity" shows E and F_x,max for k = 0 to 3.
 
 Start: double-click `Start Wind App.command`. The first start creates `~/.venvs/wind-dg` and installs numpy and matplotlib.
 You can also run `python main.py` in any environment that has numpy and matplotlib.
@@ -36,8 +56,22 @@ By default the app recalculates after every change. The calculation takes about 
   The measured values (Inputs -> Q8 / Q9) are estimates. Measure them on the figures and enter your own.
 
 ## Folders
-- `wind/` - the application code (`params.py` inputs, `engine.py` calculation, `charts.py`, `ui_*.py` interface)
-- `data/` - NACA 0018 polars CL / CD (course files)
+- `wind/core/` - shared code: inputs container (`params.py`), calculation log (`calc.py`), formula typesetting (`mathfmt.py`)
+- `wind/part1/`, `wind/part2/` - one folder per part:
+  - `params.py`: the inputs with their sources;
+  - `engine.py`: the calculation;
+  - `charts.py`: the charts;
+  - `__init__.py`: what the interface shows for this part.
+- `wind/ui/` - the interface, one file per page:
+  - `app.py`: main window and part selector;
+  - `page_inputs.py`, `page_airfoil.py` (Part 1 only), `page_tables.py`, `page_charts.py`, `page_report.py`;
+  - `widgets.py`: shared tables, plots and editing helpers;
+  - `export.py`: export of CSV, PNG and the log.
+- `data/part1/` - NACA 0018 polars CL / CD; `data/part2/` - wind speed distributions (course files)
+
+To add a part:
+1. Create `wind/partN/` with the same four files.
+2. Add it to `PARTS` in `wind/ui/app.py`.
 
 ## Authors
 DG wind turbine project, Ense3:

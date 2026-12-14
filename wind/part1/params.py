@@ -1,10 +1,10 @@
 """All inputs of the blade design, with unit and source.
 Scalars are grouped in sections; the airfoil polars (CL, CD) are tables."""
-import copy
-import json
 import os
 
-DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
+from ..core.params import BaseParams, DATA_DIR as _ROOT
+
+DATA_DIR = os.path.join(_ROOT, "part1")
 
 TASK = "BE1_Rotor_Design.pdf"
 NOTES = "EMR lecture notes, ch. 3"
@@ -95,71 +95,9 @@ def _default_tables():
     return t
 
 
-class Params:
-    def __init__(self):
-        self.sections = []
-        for name, title, items in SECTIONS:
-            self.sections.append((name, title, [dict(key=k, label=lab, value=v, unit=u, source=s)
-                                                for k, lab, v, u, s in items]))
-        self.tables = _default_tables()
+class Params(BaseParams):
+    SECTIONS = SECTIONS
+    INPUT_TABLES = ["TSR"]
 
-    # ---- scalar access "section.key"
-    def _item(self, full):
-        sec, key = full.split(".", 1)
-        for n, _t, items in self.sections:
-            if n == sec:
-                for it in items:
-                    if it["key"] == key:
-                        return it
-        raise KeyError(full)
-
-    def __getitem__(self, full):
-        return self._item(full)["value"]
-
-    def set(self, full, value):
-        self._item(full)["value"] = value
-
-    def label(self, full):
-        it = self._item(full)
-        return it["label"], it["unit"]
-
-    def snapshot(self):
-        return copy.deepcopy(self)
-
-    def diff_from_default(self):
-        base = Params()
-        out = []
-        for (n, _t, items), (_n, _t2, bitems) in zip(self.sections, base.sections):
-            for it, b in zip(items, bitems):
-                if it["value"] != b["value"]:
-                    out.append((f"{n}.{it['key']}", b["value"], it["value"]))
-        for k, t in self.tables.items():
-            bt = base.tables[k]
-            if t["columns"] != bt["columns"] or t["rows"] != bt["rows"]:
-                nd = sum(1 for r, s in zip(t["rows"], bt["rows"]) for x, y in zip(r, s) if x != y)
-                nd += abs(len(t["rows"]) - len(bt["rows"]))
-                out.append((f"table.{k}", "course file", f"{nd} cell(s)/row(s) edited"))
-        return out
-
-    def to_json(self):
-        return dict(values={f"{n}.{it['key']}": it["value"] for n, _t, items in self.sections for it in items},
-                    tables={k: dict(columns=t["columns"], rows=t["rows"]) for k, t in self.tables.items()})
-
-    def load_json(self, d):
-        for k, v in d.get("values", {}).items():
-            try:
-                self.set(k, v)
-            except KeyError:
-                pass
-        for k, t in d.get("tables", {}).items():
-            if k in self.tables and t.get("rows"):
-                self.tables[k]["columns"] = t["columns"]
-                self.tables[k]["rows"] = t["rows"]
-
-    def save(self, path):
-        with open(path, "w", encoding="utf-8") as f:
-            json.dump(self.to_json(), f, indent=1)
-
-    def load(self, path):
-        with open(path, encoding="utf-8") as f:
-            self.load_json(json.load(f))
+    def default_tables(self):
+        return _default_tables()

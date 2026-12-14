@@ -2,7 +2,7 @@
 import numpy as np
 from matplotlib.patches import Circle
 
-from .calc import fmt
+from ..core.calc import fmt
 
 
 def _airfoil(fig, r, amax):
@@ -139,6 +139,10 @@ def coefficients(fig, r):
     ax.plot(f["lam"], f["CT"], "-", label="CT")
     ax.plot(lam, [d["CP"] for d in ds], "o", color="#1f4e79")
     ax.plot(lam, [d["CT"] for d in ds], "s", color="#c55a11")
+    k = int(np.argmax([d["CP"] for d in ds]))
+    ax.plot([ds[k]["lamR"]], [ds[k]["CP"]], "*", ms=14, color="#2e7d32", zorder=5)
+    ax.annotate(f"best CP {ds[k]['CP']:.4f}\nlambda_R = {fmt(ds[k]['lamR'])}", (ds[k]["lamR"], ds[k]["CP"]),
+                xytext=(8, -28), textcoords="offset points", color="#2e7d32")
     ax.axhline(16 / 27, color="#555555", lw=0.8, ls="--")
     ax.text(f["lam"][-1], 16 / 27, "Betz 16/27", ha="right", va="bottom", fontsize=8)
     ax.set_xlabel("design tip speed ratio lambda_R")

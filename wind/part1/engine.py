@@ -8,7 +8,7 @@ import time
 
 import numpy as np
 
-from .calc import Log, fmt
+from ..core.calc import Log, fmt
 
 DEG = math.pi / 180
 
@@ -376,7 +376,72 @@ def run(P):
                              [[float(x), float(p) / 1e3, dp["CP"] if p > 0 and p < Pn else
                                (Pn / (0.5 * rho * A * x ** 3) if p > 0 else 0.0)] for x, p in zip(v, pw)])
 
+    res["marks"] = best_marks(res)
     res["seconds"] = time.time() - t0
     res["n_checks"] = sum(1 for s in L.steps if s.get("status") in ("OK", "check", "FAIL"))
     res["fails"] = [s for s in L.steps if s.get("status") in ("check", "FAIL")]
     return res
+
+
+# ------------------------------------------------------------------ best values
+def _col(cols, name):
+    return cols.index(name) if name in cols else None
+
+
+def _star(rows, j, how):
+    """Row indices with the best value of column j (max or min)."""
+    vals = [(i, float(r[j])) for i, r in enumerate(rows)
+            if j is not None and isinstance(r[j], (int, float)) and np.isfinite(r[j])]
+    if len(vals) < 2 or len({v for _i, v in vals}) < 2:
+        return []
+    b = (max if how == "max" else min)(v for _i, v in vals)
+    return [i for i, v in vals if v == b]
+
+
+def best_marks(res):
+    """{table: {"rows": {i: "best" | "stall"}, "cells": {(i, j)}}} - what the UI highlights.
+    Rows: green = best choice, amber = stall. Cells: star on the best value of a column."""
+    out = {}
+    tb = res["tables"]
+    a_best, a_stall = res["best"][0], res["stall"][0]
+
+    name = "Airfoil polar (chosen Re)"
+    cols, rows = tb[name]
+    m = dict(rows={}, cells=set())
+    for i, r in enumerate(rows):
+        if abs(r[0] - a_best) < 1e-9:
+            m["rows"][i] = "best"
+            m["cells"].add((i, 3))
+        elif abs(r[0] - a_stall) < 1e-9:
+            m["rows"][i] = "stall"
+            m["cells"].add((i, 1))
+    out[name] = m
+
+    name = "Q4 Stall and best L/D"
+    out[name] = dict(rows={0: "stall", 1: "best"}, cells={(0, 2), (1, 4)})
+
+    name = "Q10-Q11 Summary over lambda_R"
+    cols, rows = tb[name]
+    cells = {(i, _col(cols, "CP")) for i in _star(rows, _col(cols, "CP"), "max")}
+    cells |= {(i, _col(cols, "S_B/S_D (%)")) for i in _star(rows, _col(cols, "S_B/S_D (%)"), "min")}
+    out[name] = dict(rows={}, cells=cells)
+
+    for name, (cols, rows) in tb.items():
+        if name.startswith("Q12 Comparison"):
+            jcp = _col(cols, "CP")
+            best_rows = _star(rows, jcp, "max")
+            cells = {(i, jcp) for i in best_rows}
+            cells |= {(i, _col(cols, "CL/CD")) for i in _star(rows, _col(cols, "CL/CD"), "max")}
+            cells |= {(i, _col(cols, "S_B/S_D (%)")) for i in _star(rows, _col(cols, "S_B/S_D (%)"), "min")}
+            out[name] = dict(rows={i: "best" for i in best_rows}, cells=cells)
+
+    # reference rotor types that match the lambda_R found in Q8 / Q9
+    hits = {}
+    for q in ("q8", "q9"):
+        lam = res["match"][q]["lam"]
+        if lam:
+            for i, r in enumerate(res["params"].tables["TSR"]["rows"]):
+                if float(r[2]) <= lam <= float(r[3]):
+                    hits[i] = "best"
+    out["TSR"] = dict(rows=hits, cells=set())
+    return out
