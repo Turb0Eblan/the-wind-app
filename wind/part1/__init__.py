@@ -4,6 +4,7 @@ from ..core.calc import fmt
 from .params import Params
 from .engine import run
 from .charts import CHARTS
+from .formulas import FORMULAS, SYMBOLS  # noqa: F401  (Formulas page)
 
 KEY = "part1"
 TITLE = "Part 1 - Blade design"

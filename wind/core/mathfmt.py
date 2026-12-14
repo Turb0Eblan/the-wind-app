@@ -21,7 +21,7 @@ TOK = re.compile(r"""
 
 GREEK = {"phi": r"\varphi", "eta": r"\eta", "rho": r"\rho", "omega": r"\omega", "alpha": r"\alpha",
          "beta": r"\beta", "lambda": r"\lambda", "mu": r"\mu", "tau": r"\tau", "theta": r"\theta",
-         "Delta": r"\Delta", "pi": r"\pi", "sigma": r"\sigma", "epsilon": r"\epsilon", "nu": r"\nu"}
+         "Delta": r"\Delta", "pi": r"\pi", "sigma": r"\sigma", "epsilon": r"\epsilon", "nu": r"\nu", "Omega": r"\Omega"}
 FUNCS = {"cos": r"\cos", "sin": r"\sin", "tan": r"\tan", "max": r"\max", "min": r"\min",
          "ln": r"\ln", "exp": r"\exp", "sum": r"\sum", "log": r"\log",
          "atan": r"\arctan", "argmax": r"\mathrm{argmax}", "mean": r"\mathrm{mean}"}
@@ -33,7 +33,7 @@ OPS = {">=": r"\geq", "<=": r"\leq", "!=": r"\neq", "->": r"\rightarrow", "*": r
 MATHWORDS = {"sqrt", "sum", "max", "min", "cos", "sin", "tan", "phi", "eta", "rho", "margin", "price",
              "loading", "factor", "over", "with", "for", "per", "and", "hav", "haversine", "target",
              "contracts", "ratio", "yield", "day", "mean", "power", "curve", "atan", "argmax",
-             "lambda", "beta", "alpha", "omega", "pi", "momentum"}
+             "lambda", "beta", "alpha", "omega", "pi", "momentum", "epsilon", "theta", "coef"}
 SUB_SHORT = re.compile(r"^([A-Z])(sc|cu|sd|r|n|k|k1|h|1|0|th|pk|max|min|app|el|c)$")
 
 
@@ -131,6 +131,12 @@ def _parse(toks, i, end=None):
             else:
                 tex = r"\sqrt{\ }"
                 i += 1
+            items.append(dict(kind="atom", tex=tex, inner=tex))
+            continue
+        if k == "id" and v in FUNCS and i + 1 < len(toks) and toks[i + 1][0] == "lp":
+            # f(...) is one atom, so that sum(a) / sum(b) becomes a fraction of the two sums
+            inner, i = _parse(toks, i + 2, "rp")
+            tex = FUNCS[v] + r"\left(" + _join(inner) + r"\right)"
             items.append(dict(kind="atom", tex=tex, inner=tex))
             continue
         if k == "id" and v == "x" and items and items[-1]["kind"] == "atom" \

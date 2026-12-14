@@ -16,10 +16,12 @@ from .page_inputs import InputsPage
 from .page_tables import TablesPage
 from .page_charts import ChartsPage
 from .page_report import ReportPage
+from .page_formulas import FormulasPage
 
 STATE_FILE = os.path.join(os.path.expanduser("~"), ".wind_blade_state.json")
 PARTS = [part1, part2]
-COMMON_PAGES = [("Inputs", InputsPage), ("Tables", TablesPage), ("Charts", ChartsPage), ("Report", ReportPage)]
+COMMON_PAGES = [("Inputs", InputsPage), ("Tables", TablesPage), ("Charts", ChartsPage), ("Report", ReportPage),
+                ("Formulas", FormulasPage)]
 
 
 class App:
@@ -88,7 +90,7 @@ class App:
         return self.result_by[self.part.KEY]
 
     def page_names(self):
-        names = ["Inputs"] + [n for n, _m in self.part.EXTRA_PAGES] + ["Tables", "Charts", "Report"]
+        names = ["Inputs"] + [n for n, _m in self.part.EXTRA_PAGES] + ["Tables", "Charts", "Report", "Formulas"]
         return names
 
     def switch_part(self, part=None):

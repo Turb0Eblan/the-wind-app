@@ -79,9 +79,9 @@ def triangles(fig, r):
             col = ["#1f4e79", "#c55a11"][j]
             ax_v = (1 - a) * vs
             tang = lam * om
-            ax.annotate("", xy=(0, ax_v), xytext=(0, 0), arrowprops=dict(arrowstyle="->", color=col, lw=1.2))
-            ax.annotate("", xy=(-tang, 0), xytext=(0, 0), arrowprops=dict(arrowstyle="->", color=col, lw=1.2, ls="--"))
-            ax.annotate("", xy=(0, ax_v), xytext=(-tang, 0), arrowprops=dict(arrowstyle="->", color=col, lw=2.2))
+            ax.annotate("", xy=(0, ax_v), xytext=(0, 0), arrowprops={"arrowstyle": "->", "color": col, "lw": 1.2})
+            ax.annotate("", xy=(-tang, 0), xytext=(0, 0), arrowprops={"arrowstyle": "->", "color": col, "lw": 1.2, "ls": "--"})
+            ax.annotate("", xy=(0, ax_v), xytext=(-tang, 0), arrowprops={"arrowstyle": "->", "color": col, "lw": 2.2})
             beta = np.degrees(np.arctan2(ax_v, tang))
             lab = "low wind" if j == 0 else "higher wind"
             ax.text(-tang - 0.05, 0.05 + 0.12 * j, f"{lab}: beta = {beta:.0f} deg", color=col, fontsize=8, ha="left")
@@ -107,7 +107,7 @@ def _sweep(fig, r, what):
             ax.annotate(f"chosen v_n = {fmt(ch['vn'])} m/s", (ch["vn"], ch["E"] / 1e9), xytext=(8, -14),
                         textcoords="offset points", color="#2e7d32", fontsize=8)
         ax.set_ylabel("E (GWh/year)")
-        ax.set_title("Q7 Annual energy E(v_n), D = %s m" % fmt(r["params"]["rotor.D"]))
+        ax.set_title(f"Q7 Annual energy E(v_n), D = {fmt(r['params']['rotor.D'])} m")
         ax.legend()
         ax.set_xlabel("nominal wind speed v_n (m/s)")
         return
